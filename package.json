@@ -1,11 +1,18 @@
 {
   "name": "adventech.io",
   "version": "1.0.0",
+  "private": true,
   "description": "Website for Adventech.io",
   "main": "index.js",
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": "24.18.0",
+    "npm": "11.16.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build-css": "node-sass --include-path scss scss/adventech.scss style/main.css"
+    "build": "npm run build-css",
+    "build-css": "sass --load-path=node_modules --quiet-deps --silence-deprecation=import --style=expanded --no-source-map scss/adventech.scss style/main.css",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -17,11 +24,8 @@
     "url": "https://github.com/Adventech/adventech.io/issues"
   },
   "homepage": "https://github.com/Adventech/adventech.io#readme",
-  "dependencies": {
-    "bootstrap": "^4.0.0-beta.2"
-  },
   "devDependencies": {
-    "node-sass": "^4.13",
-    "tiny-server": "^1.0.2"
+    "bootstrap": "4.0.0-beta.2",
+    "sass": "1.102.0"
   }
 }
